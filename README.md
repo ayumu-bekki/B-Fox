@@ -36,6 +36,20 @@ B-Fox は、Bluetooth Low Energy (BLE) を利用し、Foxハンティングの�
 また、iOS向けに専用受信アプリを用意しています。
 ![B-Fox Receiver for iOS](./docs/ios_app.png)
 
+### M5Stack StopWatch版 受信機
+市販の [M5Stack StopWatch](https://docs.m5stack.com/en/core/StopWatch) にプログラムを書き込むだけで、受信機として使えます。基板やケースの製作は不要です。
+
+![B-Fox Receiver for M5Stack StopWatch](./docs/stopwatch_app.png)
+
+- **レーダー**: 最も強いビーコンを中央に表示し、円の大きさと外周のゲージで電波強度を示します
+- **リスト**: 検出中のビーコンを強い順に表示します
+- **設定**: MajorID（0〜9）や表示、案内の設定を本体だけで変更できます
+- **音声・振動による案内**: ビーコンの番号と電波強度を、読み上げと振動で定期的に知らせます（日本語 / 英語）
+
+操作方法や書き込み手順は [M5Stack StopWatch版のドキュメント](./BFoxM5StackStopwatch/README.md) を参考にしてください。
+
+※ カメラがないため、次のQRコードによる設定には対応していません。UUIDはB-Foxの標準値に固定です。
+
 ### QRコードによるビーコン設定
 iOS受信アプリでは、QRコードを読み取ってビーコンターゲット（UUID + MajorID）を設定できます。
 

@@ -31,6 +31,20 @@ Since the protocol uses iBeacon (BLE), you can play by installing apps like Ligh
 A dedicated receiver app for iOS is also available.
 ![B-Fox Receiver for iOS](./docs/ios_app.png)
 
+### Receiver for M5Stack StopWatch
+An off-the-shelf [M5Stack StopWatch](https://docs.m5stack.com/en/core/StopWatch) becomes a receiver just by flashing the program. No PCB or case is needed.
+
+![B-Fox Receiver for M5Stack StopWatch](./docs/stopwatch_app.png)
+
+- **Radar**: shows the strongest beacon in the center. Circle size and the outer gauge show signal strength
+- **List**: shows detected beacons, strongest first
+- **Settings**: change the Major ID (0–9), display and guidance options on the device itself
+- **Voice and haptic guidance**: periodically announces the beacon number and signal strength by speech and vibration (Japanese / English)
+
+See the [M5Stack StopWatch documentation](./BFoxM5StackStopwatch/README.en.md) for controls and flashing instructions.
+
+Note: The device has no camera, so the QR code configuration below is not supported. The UUID is fixed to the B-Fox default.
+
 ### Beacon Configuration via QR Code
 The iOS receiver app supports scanning QR codes to configure beacon targets (UUID + Major ID).
 
