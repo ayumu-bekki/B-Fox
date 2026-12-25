@@ -1,0 +1,7 @@
+build/
+managed_components/
+sdkconfig
+sdkconfig.old
+tools/voice_wav/
+test/build/
+**/.DS_Store

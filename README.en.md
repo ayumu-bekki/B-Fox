@@ -73,6 +73,8 @@ Contains transmitter/receiver programs, mechanical design, and operation methods
   - Transmitter program suite
 - BFoxReceiverForIOS
   - iOS receiver app
+- BFoxM5StackStopwatch
+  - Receiver program for M5Stack StopWatch
 - docs
   - Technical documentation, PCB, Case (for 3D printer)
 - operation

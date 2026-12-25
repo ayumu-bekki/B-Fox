@@ -1,0 +1,11 @@
+menu "B-Fox Receiver"
+
+    config BFOX_DEBUG_CONSOLE
+        bool "Enable debug console on USB Serial/JTAG"
+        default n
+        help
+            Single-key commands for development: simulated beacons,
+            button emulation, frame statistics and screenshots.
+            See tools/debug_console.py.
+
+endmenu

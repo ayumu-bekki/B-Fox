@@ -78,6 +78,8 @@ BFOX:C65B2C5D-9E53-46EC-8B8E-54D9E2F21188:100
   - 送信機プログラム一式
 - BFoxReceiverForIOS
   - iOS向け受信用アプリ
+- BFoxM5StackStopwatch
+  - M5Stack StopWatch向け受信機プログラム
 - docs
   - 技術資料・PCB・ケース(3Dプリンタ用)
 - operation
