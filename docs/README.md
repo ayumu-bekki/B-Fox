@@ -24,7 +24,7 @@ LCDモジュール 16×2行 AQM1602Y-RN-GBW 秋月電子通商取扱([https://ak
 ## ソフトウェアと通信プロトコル
 
 ### 開発環境
-esp-idf 5.5.1
+esp-idf 6.0
 Espressif IoT Development Framework ([https://github.com/espressif/esp-idf](https://github.com/espressif/esp-idf))
 
 ### 通信プロトコル

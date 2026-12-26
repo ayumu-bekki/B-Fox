@@ -1,14 +1,17 @@
 #include "st7032.h"
 
+#include <freertos/FreeRTOS.h>
+#include <freertos/task.h>
 #include <rom/ets_sys.h>
 
 #include <memory>
 
+#include "logger.h"
+
 namespace bfox_receiver_system {
 
 ST7032::ST7032()
-    : i2c_port_(),
-      i2c_address_(),
+    : device_handle_(nullptr),
       display_function_(),
       display_control_(),
       display_mode_(),
@@ -16,11 +19,23 @@ ST7032::ST7032()
       cur_line_() {}
 
 // Initialize
-void ST7032::Setup(i2c_port_t i2c_port, const uint8_t address,
+void ST7032::Setup(i2c_master_bus_handle_t bus_handle, const uint8_t address,
                    const uint8_t cols, const uint8_t lines,
                    const uint8_t charsize) {
-  i2c_port_ = i2c_port;
-  i2c_address_ = address;
+  constexpr uint32_t kI2cFreqHz = 100000;
+
+  i2c_device_config_t device_config = {};
+  device_config.dev_addr_length = I2C_ADDR_BIT_LEN_7;
+  device_config.device_address = address;
+  device_config.scl_speed_hz = kI2cFreqHz;
+
+  const esp_err_t ret =
+      i2c_master_bus_add_device(bus_handle, &device_config, &device_handle_);
+  if (ret != ESP_OK) {
+    ESP_LOGE(kTag, "Adding ST7032 I2C device failed: %s", esp_err_to_name(ret));
+    device_handle_ = nullptr;
+    return;
+  }
 
   display_function_ = kLcd8bitmode | kLcd1line | kLcd5x8dots;
 
@@ -119,21 +134,7 @@ void ST7032::Vprintf(const char *format, va_list arg) {
   }
 }
 
-void ST7032::Command(const uint8_t value) {
-  i2c_cmd_handle_t cmd = i2c_cmd_link_create();
-  i2c_master_start(cmd);
-
-  i2c_master_write_byte(cmd, i2c_address_ << 1 | I2C_MASTER_WRITE, true);
-  i2c_master_write_byte(cmd, 0x00, true);
-  i2c_master_write_byte(cmd, value, true);
-
-  i2c_master_stop(cmd);
-
-  i2c_master_cmd_begin(i2c_port_, cmd, 1000 / portTICK_PERIOD_MS);
-  i2c_cmd_link_delete(cmd);
-
-  ets_delay_us(27);  // 26.3us
-}
+void ST7032::Command(const uint8_t value) { Transmit(0x00, value); }
 
 void ST7032::Write(const uint8_t *buffer, size_t size) {
   while (size--) {
@@ -141,18 +142,16 @@ void ST7032::Write(const uint8_t *buffer, size_t size) {
   }
 }
 
-void ST7032::Write(const uint8_t value) {
-  i2c_cmd_handle_t cmd = i2c_cmd_link_create();
-  i2c_master_start(cmd);
+void ST7032::Write(const uint8_t value) { Transmit(0x40, value); }
 
-  i2c_master_write_byte(cmd, i2c_address_ << 1 | I2C_MASTER_WRITE, true);
-  i2c_master_write_byte(cmd, 0x40, true);
-  i2c_master_write_byte(cmd, value, true);
+void ST7032::Transmit(const uint8_t control, const uint8_t value) {
+  if (!device_handle_) {
+    return;
+  }
 
-  i2c_master_stop(cmd);
-
-  i2c_master_cmd_begin(i2c_port_, cmd, 1000 / portTICK_PERIOD_MS);
-  i2c_cmd_link_delete(cmd);
+  constexpr int kTimeoutMs = 1000;
+  const uint8_t data[] = {control, value};
+  i2c_master_transmit(device_handle_, data, sizeof(data), kTimeoutMs);
 
   ets_delay_us(27);  // 26.3us
 }

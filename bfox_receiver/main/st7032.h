@@ -1,7 +1,7 @@
 #ifndef BFOX_RECEIVER_MAIN_ST7032_H_
 #define BFOX_RECEIVER_MAIN_ST7032_H_
 
-#include <driver/i2c.h>
+#include <driver/i2c_master.h>
 #include <esp_log.h>
 
 #include <cstring>
@@ -84,8 +84,9 @@ class ST7032 {
  public:
   ST7032();
 
-  void Setup(i2c_port_t i2c_port, const uint8_t address, const uint8_t cols,
-             const uint8_t lines, const uint8_t charsize = kLcd5x8dots);
+  void Setup(i2c_master_bus_handle_t bus_handle, const uint8_t address,
+             const uint8_t cols, const uint8_t lines,
+             const uint8_t charsize = kLcd5x8dots);
 
   void SetContrast(uint8_t cont);
   void Clear();
@@ -100,14 +101,14 @@ class ST7032 {
   void Command(const uint8_t value);
 
  private:
+  void Transmit(const uint8_t control, const uint8_t value);
   void SetDisplayControl(uint8_t setBit);
   void SetEntryMode(uint8_t setBit);
   void NormalFunctionSet();
   void ExtendFunctionSet();
 
  private:
-  i2c_port_t i2c_port_;
-  uint8_t i2c_address_;
+  i2c_master_dev_handle_t device_handle_;
 
   uint8_t display_function_;
   uint8_t display_control_;

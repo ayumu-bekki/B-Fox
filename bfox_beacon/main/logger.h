@@ -1,5 +1,5 @@
 #ifndef BFOX_BEACON_MAIN_LOGGER_H_
-#define BFOX__BEACON_MAIN_LOGGER_H_
+#define BFOX_BEACON_MAIN_LOGGER_H_
 // ESP32 B-Fox Beacon
 // (C)2025 bekki.jp
 

@@ -57,7 +57,7 @@ static const uint8_t kTargetProximityUuid[16] = {
 };
 
 constexpr int64_t kSleepTimeoutMs = 30000;  // Enter Deep Sleep after 30s of inactivity
-constexpr i2c_port_t kI2cPortNo = I2C_NUM_0;
+constexpr i2c_port_num_t kI2cPortNo = I2C_NUM_0;
 constexpr int kLcdDisplayLines = 2;
 
 BFoxReceiver::BFoxReceiver()
@@ -110,11 +110,11 @@ void BFoxReceiver::Start() {
   major_ = setting.GetMajor();
 
   // Initialize I2C
-  i2c_util::InitializeMaster(kI2cPortNo, xiao_esp32c6_pin::kSda,
-                             xiao_esp32c6_pin::kScl);
+  const i2c_master_bus_handle_t i2c_bus = i2c_util::InitializeMaster(
+      kI2cPortNo, xiao_esp32c6_pin::kSda, xiao_esp32c6_pin::kScl);
 
   // ST7032 (LCD Display)
-  st7032_.Setup(kI2cPortNo, ST7032::kI2cDefaultAddr, 16, 2);
+  st7032_.Setup(i2c_bus, ST7032::kI2cDefaultAddr, 16, 2);
   st7032_.SetContrast(40);
 
   // Initial LCD display

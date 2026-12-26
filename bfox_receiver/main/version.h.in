@@ -1,5 +1,5 @@
 #ifndef BFOX_RECEIVER_MAIN_VERSION_H_
-#define BFOX__RECEIVER_MAIN_VERSION_H_
+#define BFOX_RECEIVER_MAIN_VERSION_H_
 // ESP32 B-Fox Receiver
 // (C)2025 bekki.jp
 

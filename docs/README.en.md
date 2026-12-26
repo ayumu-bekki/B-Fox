@@ -24,7 +24,7 @@ LCD Module 16×2 lines AQM1602Y-RN-GBW Available at Akizuki Denshi Tsusho ([http
 ## Software and Communication Protocol
 
 ### Development Environment
-esp-idf 5.5.1
+esp-idf 6.0
 Espressif IoT Development Framework ([https://github.com/espressif/esp-idf](https://github.com/espressif/esp-idf))
 
 ### Communication Protocol
